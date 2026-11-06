@@ -11,4 +11,17 @@
         file = "ip";
       }
     );
+
+  # WireGuard public key of a machine, trimmed because `wg pubkey` output ends
+  # in a newline and peer publicKey options must be a single line.
+  wgPub =
+    machine:
+    lib.trim (
+      self.inputs.clan-core.lib.getPublicValue {
+        flake = self;
+        inherit machine;
+        generator = "wg-exit";
+        file = "publickey";
+      }
+    );
 }

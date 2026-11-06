@@ -18,6 +18,7 @@
     ./modules/initrd-ssh.nix
     ./modules/nginx.nix
     ./modules/nextcloud.nix
+    ./modules/wg-exit.nix
   ];
   nixpkgs.pkgs = self.inputs.nixpkgs.legacyPackages.x86_64-linux;
 
@@ -31,7 +32,6 @@
     "195.179.224.53"
     "209.126.15.53"
   ];
-
 
   srvos.boot.consoles = lib.mkDefault [ ];
   environment.systemPackages = with pkgs; [
