@@ -98,6 +98,7 @@
             inputs',
             self',
             lib,
+            pkgs,
             system,
             ...
           }:
@@ -140,8 +141,12 @@
                   name: config: lib.nameValuePair "home-manager-${name}" config.activation-script
                 ) (self'.legacyPackages.homeConfigurations or { });
 
+                nixosTests = lib.optionalAttrs (system == "x86_64-linux") {
+                  test-bubi-anubis = pkgs.testers.runNixOSTest ./machines/bubi/tests/anubis.nix;
+                };
+
               in
-              nixosMachines // packages // devShells // homeConfigurations;
+              nixosMachines // packages // devShells // homeConfigurations // nixosTests;
 
           };
       }

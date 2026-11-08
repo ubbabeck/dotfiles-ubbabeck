@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   self,
   ...
@@ -38,6 +39,14 @@ in
       set_real_ip_from ${ztIp "archie"};
       real_ip_header proxy_protocol;
     '';
+    locations."/".proxyPass = "http://unix:${config.services.anubis.instances.default.settings.BIND}";
+  };
+
+  # Only Anubis talks to this one.
+  services.nginx.virtualHosts."ubbabeck.com-backend" = {
+    serverName = "ubbabeck.com";
+    serverAliases = [ "www.ubbabeck.com" ];
+    listen = [ (import ./anubis-backend.nix) ];
     root = pkgs.writeTextDir "index.html" ''
       <!doctype html>
       <title>ubbabeck.com</title>

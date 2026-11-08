@@ -14,6 +14,7 @@
     self.inputs.nix-index-database.nixosModules.nix-index
     self.inputs.disko.nixosModules.disko
     ../../nixosModules/users.nix
+    ./modules/anubis.nix
     ./modules/disko.nix
     ./modules/initrd-ssh.nix
     ./modules/nginx.nix
