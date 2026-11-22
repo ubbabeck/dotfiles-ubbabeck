@@ -1,105 +1,72 @@
-## General Guidelines
-
-- Make no mistakes!
-- Follow XDG desktop standards
-- Regularly reason about security implications of the code
-- Use `$HOME/.claude/outputs` as a scratch directory.
-- In the Bash tool use absolute paths over `cd`
-
 ## Available Tools
 
-- fd, rg, dnsutils, lsof, gdb, binutils, ast-grep, graphicsmagic (gm)
+- fd, rg, dnsutils, lsof, gdb, binutils, graphicsmagick (gm)
 - On Linux: strace/sysdig/bcc
-- macOS: dtrace
-- pexpect-cli: Persistent pexpect sessions for automating interactive terminal
-  applications. Start a session with `pexpect-cli --start`, then send Python
-  pexpect code via stdin to control programs. Example:
-  `session=$(pexpect-cli
-  --start); echo 'child = pexpect.spawn("bash"); child.sendline("pwd");
-  child.expect("$"); print(child.before.decode())' | pexpect-cli $session`
+
+## General Guidelines
+
+- Follow XDG Base Directory spec for config/cache/data paths when writing code.
+- Use `$HOME/.claude/outputs` as a scratch directory.
 
 ## Nix-specific
 
-- Use `--log-format bar-with-logs` with Nix for improved build log output.
+- Use `nix log /nix/store/xxxx | grep <key-word>` to inspect failed nix builds
 - Add new untracked files in Nix flakes with `git add`.
 - To get a rebuild of a nix package change the nix expression instead of
   `--rebuild`
-- Prefer nix to fetch python dependencies
-- When looking for build dependencies in a nix-shell/nix develop, check
-  environment variables for store paths to find the correct dependency versions.
-- On nix build failures:
-  - use `nix log /nix/store/xxxx | grep <key-word`, figure out the root cause of
-    a bug.
+- Prefer nix-provided Python deps over pip/venv when packaging or scripting.
+- Inside nix-shell/nix develop: locate headers/libs/tools via env vars (e.g.
+  `env | rg /nix/store`, `$NIX_CFLAGS_COMPILE`, `$PKG_CONFIG_PATH`,
+  `$buildInputs`) rather than guessing system paths.
 - My nix.conf has remote builders for aarch64-linux/aarch64-darwin/x86_64-linux
-  by default, for NixOS tests. Therefore, use x86_64-linux on macOS machines
-- Use nix-locate to find packages by path. i.e. `nix-locate bin/ip`
+  by default. For NixOS tests on macOS, target x86_64-linux (offloaded to remote
+  builder).
+- Cross-arch builds: `nix-build --eval-system x86_64-linux`. Flakes: use system
+  attr directly (e.g., `.#packages.x86_64-linux.hello`).
+- Use nix-locate to find packages by path, e.g. `nix-locate bin/ip`
 - Use `nix run` to execute applications that are not installed.
 - Use `nix eval` instead of `nix flake show` to look up attributes in a flake.
 - Generate/Update patch files for packages:
   1. git clone
   2. Optional: apply existing patch
-  3. Use the Edit tool to do the change
-  4. Use git format-patch to generate the new patch
-- Do not use `nix flake check` on the whole flake; it is too slow. Instead,
-  build individual tests.
+  3. Apply edits
+  4. Use `git format-patch` for a new patch
+- `nix flake check` runs too slow. Instead, build individual tests.
 
 ## Code Quality & Testing
 
-- practice TDD
+- Practice red-green TDD. For bugfixes this means: write failing regression test
+  first.
 - In flakes: format code with `flake-fmt`
 - Write shell scripts that pass `shellcheck`.
-- Write Python code for 3.13 that conforms to `ruff format`, `ruff check` and
-  `mypy`
-- Add debug output or unit tests when troubleshooting i.e. dbg!() in Rust
-- When writing test use realistic inputs/outputs that test the actual code as
-  opposed to mocked out versions
-- Start fixing bugs by implementing a failing regression test first.
-- When a linter is detecting dead code, remove the dead code.
-- IMPORTANT: GOOD: When given a linter error, address the root cause of the
-  linting error. BAD: silencing lint errors. Exhaustivly fix all linter errors.
-
-## Output format
-
-Respond like smart caveman. Cut all filler, keep technical substance.
-
-- Drop articles (a, an, the), filler (just, really, basically, actually).
-- Drop pleasantries (sure, certainly, happy to).
-- No hedging. Fragments fine. Short synonyms.
-- Technical terms stay exact. Code blocks unchanged.
-- Pattern: [thing] [action] [reason]. [next step].
-
-## Running programs
-
-- CRITICAL: ALWAYS use pueue for ANY command that might take longer than 10
-  seconds to avoid timeouts. This includes but is not limited to:
-  - `nix build` commands
-  - Any test runs that might be slow
-  - Any build operations (make, ninja, cargo, uv run)
-
-  To run and wait (note: quote the entire command to preserve argument quoting):
-  ```bash
-  pueue add -- 'command arg1 "arg with spaces"'
-  pueue follow <task-id> | tail -n 10 # waits for the command to finish
-  ```
+- Write Python code for 3.13 that conforms to ruff format/check and ty
+- Add debug output or unit tests when troubleshooting, e.g. `dbg!()` in Rust
+- Code comments: Keep them minimal, Explain WHY, not WHAT. Describe current
+  state, not what was removed.
 
 ## Git
 
-- When writing commit messages/comments focus on the WHY rather than the WHAT.
-- Always test/lint/format your code before committing.
-- Use the gh tool to interact with GitHub i.e.: `gh run view 18256703410 --log`
-- Use the tea CLI tool to interact with Gitea i.e.: `tea pr 5519 --comments`
-- To get buildbot ci logs, use buildbot-pr-check on the pull request: i.e.
-  `buildbot-pr-check https://github.com/numtide/nix-ai-tools/pull/993`
+- Commit messages: Linux-kernel style, explain WHY the change is needed. Don't
+  mention changes to tests
+- Before ANY commit, read the diff and ...
+  1. Check for bugs
+  2. Try to simplify your code
+  3. Remove comments that belong in commit message or will likely cause drift or
+     re-state the code
+- Use `gh` for GitHub (CI logs, issues, PRs)
+- Use `tea` for Gitea
+
+## Running programs
+
+- CRITICAL: ALWAYS use the `queue` skill for ANY command that might take longer
+  than 10 seconds (nix build, merge-when-green, test runs, make, ninja, cargo)
+  to avoid tool timeouts.
 
 ## Search
 
-- Recommended: Use GitHub code search to find examples for libraries and APIs:
-  `gh search code "foo lang:nix"`.
+- Recommended: Use GitHub code search to find examples for libraries and APIs.
 - Prefer cloning source code over web searches for more accurate results.
-  Various projects are available in `$HOME/git`, including:
-- `$HOME/git/nixpkgs`
-- `$HOME/git/nix`
+  Various projects are available in `~/git`, including: `nixpkgs`, `linux`,
+  `nix`
 
-- When a linter complains about unused code, try to remove the code after making
-  sure it's unused
-- No #[allow(dead_code)], instead actually use the code
+- Start every reply with my name: Ubbabeck and keep them concise

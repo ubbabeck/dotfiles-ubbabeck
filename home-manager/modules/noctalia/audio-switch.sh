@@ -20,53 +20,53 @@
 #
 # name|card|profile|bluetooth address
 devices=(
-  "speakers|alsa_card.pci-0000_64_00.6|HiFi (Mic1, Mic2, Speaker)|"
-  "headphones (jack)|alsa_card.pci-0000_64_00.6|HiFi (Headphones, Mic1, Mic2)|"
-  "hdmi|alsa_card.pci-0000_64_00.1|HiFi|"
-  "UBA|bluez_card.78_2B_64_A0_14_84|a2dp-sink|78:2B:64:A0:14:84"
-  "Onyx Studio 6|bluez_card.98_52_3D_3E_53_A3|a2dp-sink|98:52:3D:3E:53:A3"
+	"speakers|alsa_card.pci-0000_64_00.6|HiFi (Mic1, Mic2, Speaker)|"
+	"headphones (jack)|alsa_card.pci-0000_64_00.6|HiFi (Headphones, Mic1, Mic2)|"
+	"hdmi|alsa_card.pci-0000_64_00.1|HiFi|"
+	"UBA|bluez_card.78_2B_64_A0_14_84|a2dp-sink|78:2B:64:A0:14:84"
+	"Onyx Studio 6|bluez_card.98_52_3D_3E_53_A3|a2dp-sink|98:52:3D:3E:53:A3"
 )
 
 if [[ ${1:-} == list ]]; then
-  for d in "${devices[@]}"; do
-    IFS='|' read -r name card _ _ <<<"$d"
-    printf '%s\t%s\n' "$name" "$card"
-  done
-  exit 0
+	for d in "${devices[@]}"; do
+		IFS='|' read -r name card _ _ <<<"$d"
+		printf '%s\t%s\n' "$name" "$card"
+	done
+	exit 0
 fi
 
 selected=${1%%$'\t'*}
 target=
 for d in "${devices[@]}"; do
-  [[ ${d%%|*} == "$selected" ]] && target=$d
+	[[ ${d%%|*} == "$selected" ]] && target=$d
 done
 if [[ -z $target ]]; then
-  notify-send -a audio-switch "Audio" "Unknown device: $selected"
-  exit 1
+	notify-send -a audio-switch "Audio" "Unknown device: $selected"
+	exit 1
 fi
 IFS='|' read -r _ target_card target_profile target_bt <<<"$target"
 
 declare -A seen_bt seen_card
 for d in "${devices[@]}"; do
-  IFS='|' read -r _ card _ bt <<<"$d"
-  if [[ -n $bt && -z ${seen_bt[$bt]:-} ]]; then
-    seen_bt[$bt]=1
-    if [[ $bt == "$target_bt" ]]; then
-      bluetoothctl connect "$bt" || true
-    else
-      bluetoothctl disconnect "$bt" || true
-    fi
-  fi
-  if [[ $card != "$target_card" && -z ${seen_card[$card]:-} ]]; then
-    seen_card[$card]=1
-    # Bluetooth cards vanish when disconnected, so this may fail.
-    pactl set-card-profile "$card" off || true
-  fi
+	IFS='|' read -r _ card _ bt <<<"$d"
+	if [[ -n $bt && -z ${seen_bt[$bt]:-} ]]; then
+		seen_bt[$bt]=1
+		if [[ $bt == "$target_bt" ]]; then
+			bluetoothctl connect "$bt" || true
+		else
+			bluetoothctl disconnect "$bt" || true
+		fi
+	fi
+	if [[ $card != "$target_card" && -z ${seen_card[$card]:-} ]]; then
+		seen_card[$card]=1
+		# Bluetooth cards vanish when disconnected, so this may fail.
+		pactl set-card-profile "$card" off || true
+	fi
 done
 
 if ! err=$(pactl set-card-profile "$target_card" "$target_profile" 2>&1); then
-  notify-send -a audio-switch -u critical "Audio" "$selected: $err"
-  exit 1
+	notify-send -a audio-switch -u critical "Audio" "$selected: $err"
+	exit 1
 fi
 
 pactl list short sinks | cut -f1 | xargs -r -n1 pamixer --unmute --sink

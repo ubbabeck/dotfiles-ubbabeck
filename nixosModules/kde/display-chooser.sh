@@ -11,15 +11,15 @@ echo You Picked: " $selected"
 
 case $selected in
 normal)
-  kscreen-doctor output."$display".mode.3840x2160@60
-  kscreen-doctor output."$display".scale.2
-  ;;
+	kscreen-doctor output."$display".mode.3840x2160@60
+	kscreen-doctor output."$display".scale.2
+	;;
 gaming)
-  kscreen-doctor output."$display".mode.1920x1080@60
-  kscreen-doctor output."$display".scale.1
-  ;;
+	kscreen-doctor output."$display".mode.1920x1080@60
+	kscreen-doctor output."$display".scale.1
+	;;
 *)
-  echo "Invalid Option $selected"
-  exit 1
-  ;;
+	echo "Invalid Option $selected"
+	exit 1
+	;;
 esac
