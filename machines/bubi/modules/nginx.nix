@@ -47,10 +47,13 @@ in
     serverName = "ubbabeck.com";
     serverAliases = [ "www.ubbabeck.com" ];
     listen = [ (import ./anubis-backend.nix) ];
-    root = pkgs.writeTextDir "index.html" ''
-      <!doctype html>
-      <title>ubbabeck.com</title>
-      <h1>ubbabeck.com served from bubi</h1>
+    root = self.inputs.homepage.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    extraConfig = ''
+      error_page 404 /404.html;
+    '';
+    # NIP-05 clients look up nostr.json cross-origin from the browser.
+    locations."= /.well-known/nostr.json".extraConfig = ''
+      add_header Access-Control-Allow-Origin * always;
     '';
   };
 }
