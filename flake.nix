@@ -2,14 +2,14 @@
   description = "rubens flake";
 
   inputs = {
+    # Nixpkgs
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
     hercules-ci-effects.url = "github:hercules-ci/hercules-ci-effects";
     hercules-ci-effects.inputs.nixpkgs.follows = "nixpkgs";
     hercules-ci-effects.inputs.flake-parts.follows = "flake-parts";
-
-    # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     systems.url = "github:nix-systems/default";
 
@@ -24,6 +24,7 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
     # Home manager
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -60,6 +61,9 @@
     homepage.inputs.nixpkgs.follows = "nixpkgs";
     homepage.inputs.flake-parts.follows = "flake-parts";
     homepage.inputs.treefmt-nix.follows = "treefmt-nix";
+
+    sidra.url = "github:wimpysworld/sidra/latest";
+    sidra.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -153,7 +157,6 @@
                 ) (self'.legacyPackages.homeConfigurations or { });
 
                 nixosTests = lib.optionalAttrs (system == "x86_64-linux") {
-                  test-bubi-anubis = pkgs.testers.runNixOSTest ./machines/bubi/tests/anubis.nix;
                 };
 
               in

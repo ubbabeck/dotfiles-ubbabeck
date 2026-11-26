@@ -322,7 +322,9 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1796139414,
@@ -340,19 +342,6 @@
       }
     },
     "nixpkgs": {
-      "locked": {
-        "lastModified": 1789546076,
-        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
-        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_2": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
@@ -401,12 +390,34 @@
         "nix-index-database": "nix-index-database",
         "nixos-facter-modules": "nixos-facter-modules",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "noctalia-plugins": "noctalia-plugins",
+        "sidra": "sidra",
         "sops-nix": "sops-nix",
         "srvos": "srvos",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix"
+      }
+    },
+    "sidra": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796228454,
+        "narHash": "sha256-nZwY7JGhs+uxnP6YtYo18pkQWedhHZdrloKAebjUr6Y=",
+        "owner": "wimpysworld",
+        "repo": "sidra",
+        "rev": "10001515d9b3649f5951bd60d1f917e8c802ee33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wimpysworld",
+        "ref": "latest",
+        "repo": "sidra",
+        "type": "github"
       }
     },
     "sops-nix": {

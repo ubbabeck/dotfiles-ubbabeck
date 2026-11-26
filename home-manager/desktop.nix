@@ -1,4 +1,11 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  sidraPkgs = inputs.sidra.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   imports = [
     ./modules/ai.nix
@@ -6,6 +13,7 @@
     ./modules/noctalia
     ./modules/tmux-thumbs.nix
   ];
+
   services.syncthing.enable = true;
 
   fonts.fontconfig.enable = true;
@@ -41,5 +49,7 @@
 
     dejavu_fonts
     ubuntu-classic
+
+    sidraPkgs.sidra
   ];
 }
