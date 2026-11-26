@@ -53,11 +53,6 @@ in
       mail_smtpname = "cloud@ubbabeck.com";
       mail_from_address = "cloud";
       mail_domain = "ubbabeck.com";
-
-      # Requests arrive from Anubis on loopback. Brute-force protection needs
-      # the client address from the header nginx sets, which clients can't forge.
-      trusted_proxies = [ "127.0.0.1" ];
-      forwarded_for_headers = [ "HTTP_X_REAL_IP" ];
     };
     secrets.mail_smtppassword = config.clan.core.vars.generators.nextcloud-smtp.files."token".path;
   };
@@ -97,9 +92,9 @@ in
 
   # Same ingress as ubbabeck.com in ./nginx.nix: TLS passthrough from archie
   # with PROXY protocol on 443, reverse-proxied plain HTTP on 80, ZeroTier
-  # only. Requests then go through Anubis to the vhost below.
-  services.nginx.virtualHosts."${config.services.nextcloud.hostName}-public" = {
-    serverName = config.services.nextcloud.hostName;
+  # only. Not behind Anubis: the mobile clients can't solve its challenges,
+  # which broke uploads from the phone.
+  services.nginx.virtualHosts.${config.services.nextcloud.hostName} = {
     enableACME = true;
     forceSSL = true;
     listen = [
@@ -117,25 +112,8 @@ in
     extraConfig = ''
       set_real_ip_from ${ztIp "archie"};
       real_ip_header proxy_protocol;
-      client_max_body_size ${config.services.nextcloud.maxUploadSize};
     '';
-    locations."/" = {
-      proxyPass = "http://unix:${config.services.anubis.instances.default.settings.BIND}";
-      # Stream transfers rather than spooling them to disk here, and outlast
-      # the slowest PHP request the backend vhost allows.
-      extraConfig = ''
-        proxy_request_buffering off;
-        proxy_buffering off;
-        proxy_read_timeout ${toString config.services.nextcloud.fastcgiTimeout}s;
-        proxy_send_timeout ${toString config.services.nextcloud.fastcgiTimeout}s;
-      '';
-    };
   };
-
-  # Locations and root come from services.nextcloud. Only Anubis talks to this.
-  services.nginx.virtualHosts.${config.services.nextcloud.hostName}.listen = [
-    (import ./anubis-backend.nix)
-  ];
 
   # Consistent pg_dump before every borg run; the raw /var/lib/postgresql
   # copy borg also takes is not crash-safe on its own.
