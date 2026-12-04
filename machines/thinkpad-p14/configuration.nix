@@ -216,7 +216,6 @@
     grc
     fd
     zbar
-    perf
 
     # Youtube
     yt-dlp
