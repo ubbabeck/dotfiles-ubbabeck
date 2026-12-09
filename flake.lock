@@ -191,11 +191,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795367656,
-        "narHash": "sha256-HWQxoOF7QiN++S5e0FyG+cJ6RGSk0E5cAEgsfeppN4Q=",
+        "lastModified": 1797588607,
+        "narHash": "sha256-mscR/BkAOuPcvdnf+9JELzDD4nnklyNpkgELgB0i21g=",
         "owner": "ubbabeck",
         "repo": "homepage",
-        "rev": "2aa5c055bfb5026f60790097fd9e1fa7c90c4f51",
+        "rev": "b002440782232b0a1d026c5086fc39edb70dd235",
         "type": "github"
       },
       "original": {
