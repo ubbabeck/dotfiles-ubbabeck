@@ -406,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796228454,
-        "narHash": "sha256-nZwY7JGhs+uxnP6YtYo18pkQWedhHZdrloKAebjUr6Y=",
+        "lastModified": 1797328406,
+        "narHash": "sha256-FEPYxrgbBBbgQ5+vJBYYaAYQYSJ6qkVro1/QbDr9LSY=",
         "owner": "wimpysworld",
         "repo": "sidra",
-        "rev": "10001515d9b3649f5951bd60d1f917e8c802ee33",
+        "rev": "06ba01e53a1ab996aef88ebd94fdb2b2946e9c8a",
         "type": "github"
       },
       "original": {
