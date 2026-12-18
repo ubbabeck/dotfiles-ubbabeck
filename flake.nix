@@ -61,8 +61,6 @@
     homepage.inputs.flake-parts.follows = "flake-parts";
     homepage.inputs.treefmt-nix.follows = "treefmt-nix";
 
-    sidra.url = "github:wimpysworld/sidra/latest";
-    sidra.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

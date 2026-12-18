@@ -3,9 +3,6 @@
   inputs,
   ...
 }:
-let
-  sidraPkgs = inputs.sidra.packages.${pkgs.stdenv.hostPlatform.system};
-in
 {
   imports = [
     ./modules/ai.nix
@@ -50,6 +47,5 @@ in
     dejavu_fonts
     ubuntu-classic
 
-    sidraPkgs.sidra
   ];
 }

@@ -392,32 +392,10 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "noctalia-plugins": "noctalia-plugins",
-        "sidra": "sidra",
         "sops-nix": "sops-nix",
         "srvos": "srvos",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix"
-      }
-    },
-    "sidra": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798221072,
-        "narHash": "sha256-5w8wz09XGTxePgjvwcwAHGMvXnwUhDoQ80wekTWoJiA=",
-        "owner": "wimpysworld",
-        "repo": "sidra",
-        "rev": "3b1266132b127e59fa46cbb0734dfda5c91bf999",
-        "type": "github"
-      },
-      "original": {
-        "owner": "wimpysworld",
-        "ref": "latest",
-        "repo": "sidra",
-        "type": "github"
       }
     },
     "sops-nix": {
