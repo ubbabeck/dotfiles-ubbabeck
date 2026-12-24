@@ -54,11 +54,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797985664,
-        "narHash": "sha256-LFHZUPPwRnG9pfg8FCOFETQ+3kbT4irjJiC4BXCYXPE=",
+        "lastModified": 1798089906,
+        "narHash": "sha256-5r4AYI+kJMn323EBd0amECDp23jcI2K3/RKJR5ZT170=",
         "ref": "main",
-        "rev": "e5882e4e9469a168f7bf75fdc1e580382fc730d5",
-        "revCount": 15531,
+        "rev": "7c01dbe8fe8cc6b23c30efdee4e25486bf8df330",
+        "revCount": 15535,
         "type": "git",
         "url": "https://git.clan.lol/clan/clan-core"
       },
@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797973916,
-        "narHash": "sha256-QCwgs1BpWboZsApFBE2+qUUVSiPx5MmqLaIfa2AFP5A=",
-        "rev": "4b8fb110d2bdc800f5e28ab4a28269f32c7162aa",
+        "lastModified": 1798017113,
+        "narHash": "sha256-hngcWlVe5ZsI7s/ZlBYckcX9Geg89+nl972k6vRusgA=",
+        "rev": "1b1dc8c4ca25db9ddcbfb36f4b3a7488ce7d7e10",
         "type": "tarball",
-        "url": "https://git.clan.lol/api/v1/repos/clan/data-mesher/archive/4b8fb110d2bdc800f5e28ab4a28269f32c7162aa.tar.gz"
+        "url": "https://git.clan.lol/api/v1/repos/clan/data-mesher/archive/1b1dc8c4ca25db9ddcbfb36f4b3a7488ce7d7e10.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -239,11 +239,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797826184,
-        "narHash": "sha256-F3Q/AtsAfCZYh64tM68Z9QYr+jjX+nSj7g2GjlFd0eo=",
+        "lastModified": 1798080790,
+        "narHash": "sha256-nOjPL0NfO836BxpDrlDf9V6fc4E1xY+V0VRdloi/gY8=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "b5cf18e386c429d26c9e53d47b03da68cf2121a0",
+        "rev": "03328712e1367c47ebbc7658960ccce8d7b12457",
         "type": "github"
       },
       "original": {
